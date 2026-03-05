@@ -26,14 +26,17 @@ Palauta AINA pelkkä JSON-objekti (ei selityksiä, ei markdown-koodiblokia), jos
 
 Käytä vain katalogissa olevia tuote-idejä. Mittayksiköt ovat millimetrejä.`;
 
-export async function generateKitchenLayout(userPrompt, catalog, apiKey) {
+const API_KEY = import.meta.env.VITE_ANTHROPIC_API_KEY;
+
+export async function generateKitchenLayout(userPrompt, catalog) {
+  if (!API_KEY) throw new Error("VITE_ANTHROPIC_API_KEY ei ole asetettu buildissa");
   const catalogText = JSON.stringify(catalog, null, 2);
 
   const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': apiKey,
+      'x-api-key': API_KEY,
       'anthropic-version': '2023-06-01',
       'anthropic-dangerous-direct-browser-access': 'true',
     },

@@ -2,17 +2,11 @@ import { useState } from 'react';
 
 export default function ChatPanel({ onGenerate, isLoading }) {
   const [prompt, setPrompt] = useState('');
-  const [apiKey, setApiKey] = useState(() => localStorage.getItem('claude_api_key') || '');
-
-  const handleApiKeyChange = (e) => {
-    setApiKey(e.target.value);
-    localStorage.setItem('claude_api_key', e.target.value);
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!prompt.trim() || !apiKey.trim()) return;
-    onGenerate(prompt, apiKey);
+    if (!prompt.trim()) return;
+    onGenerate(prompt);
   };
 
   const examples = [
@@ -26,18 +20,6 @@ export default function ChatPanel({ onGenerate, isLoading }) {
       <h2>Kitchen Gen</h2>
       <p className="subtitle">Kuvaile keittiösi, Claude suunnittelee sen</p>
 
-      <div className="api-key-section">
-        <label>Claude API-avain</label>
-        <input
-          type="password"
-          value={apiKey}
-          onChange={handleApiKeyChange}
-          placeholder="sk-ant-..."
-          className="api-key-input"
-        />
-        <span className="api-key-note">Tallennetaan selaimeen (ei lähetetä palvelimelle)</span>
-      </div>
-
       <form onSubmit={handleSubmit} className="prompt-form">
         <textarea
           value={prompt}
@@ -46,7 +28,7 @@ export default function ChatPanel({ onGenerate, isLoading }) {
           rows={4}
           className="prompt-input"
         />
-        <button type="submit" disabled={isLoading || !prompt.trim() || !apiKey.trim()} className="generate-btn">
+        <button type="submit" disabled={isLoading || !prompt.trim()} className="generate-btn">
           {isLoading ? 'Suunnitellaan...' : 'Suunnittele keittiö'}
         </button>
       </form>

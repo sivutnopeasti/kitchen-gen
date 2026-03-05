@@ -18,11 +18,11 @@ export default function App() {
       .catch(() => setError('Katalogin lataus epäonnistui'));
   }, []);
 
-  const handleGenerate = async (prompt, apiKey) => {
+  const handleGenerate = async (prompt) => {
     setIsLoading(true);
     setError(null);
     try {
-      const result = await generateKitchenLayout(prompt, catalog, apiKey);
+      const result = await generateKitchenLayout(prompt, catalog);
       setLayout(result);
     } catch (e) {
       setError(e.message);
