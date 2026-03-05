@@ -12,7 +12,7 @@ export default function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/catalog.json')
+    fetch(import.meta.env.BASE_URL + 'catalog.json')
       .then((r) => r.json())
       .then(setCatalog)
       .catch(() => setError('Katalogin lataus epäonnistui'));
