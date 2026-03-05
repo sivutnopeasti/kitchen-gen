@@ -1,0 +1,27 @@
+{
+  "katalogi_nimi": "Standardi_Keittio_2026",
+  "yksikko": "mm",
+  "tuotteet": {
+    "alakaapit": [
+      {"id": "AK_40", "nimi": "Alakaappi hyllyllä", "leveys": 400, "syvyys": 600, "korkeus": 720},
+      {"id": "AK_60", "nimi": "Alakaappi hyllyllä", "leveys": 600, "syvyys": 600, "korkeus": 720},
+      {"id": "AK_LAA_60", "nimi": "Laatikosto (3 ltk)", "leveys": 600, "syvyys": 600, "korkeus": 720},
+      {"id": "AK_ALLAS_60", "nimi": "Allaskaappi", "leveys": 600, "syvyys": 600, "korkeus": 720, "erityisominaisuus": "putkivara"},
+      {"id": "AK_KULMA_90", "nimi": "Kulmakaappi L-malli", "leveys": 900, "syvyys": 900, "korkeus": 720}
+    ],
+    "ylakaapit": [
+      {"id": "YK_40", "nimi": "Yläkaappi", "leveys": 400, "syvyys": 370, "korkeus": 700},
+      {"id": "YK_60", "nimi": "Yläkaappi", "leveys": 600, "syvyys": 370, "korkeus": 700},
+      {"id": "YK_KUIV_60", "nimi": "Astiankuivauskaappi", "leveys": 600, "syvyys": 370, "korkeus": 700}
+    ],
+    "korkeat_kaapit": [
+      {"id": "KK_UUNI_60", "nimi": "Uuninkorkuinen komero", "leveys": 600, "syvyys": 600, "korkeus": 2100, "aukotus": "uuni/mikro"},
+      {"id": "KK_JK_60", "nimi": "Jääkaappi-integraatio", "leveys": 600, "syvyys": 600, "korkeus": 2100, "erityisominaisuus": "ilmankierto"},
+      {"id": "AAMIAIS_100", "nimi": "Aamiaiskaappi (sisäänajuvat ovet)", "leveys": 1000, "syvyys": 600, "korkeus": 2100}
+    ],
+    "kodinkoneet_integroidut": [
+      {"id": "KK_LIESI_60", "nimi": "Induktioliesi", "leveys": 600, "syvyys": 520, "korkeus": 50},
+      {"id": "KK_APK_60", "nimi": "Astianpesukone (integroitava)", "leveys": 600, "syvyys": 550, "korkeus": 820}
+    ]
+  }
+}
